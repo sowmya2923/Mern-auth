@@ -1,0 +1,7 @@
+const express=require("express")
+const authMiddleware=require("../middleware/authmiddleware")
+const router=express.Router()
+router.get("/dashboard",authMiddleware,(req,res)=>{
+ res.json({"message":"Welcome to the website",user:req.user})
+})
+module.exports=router
